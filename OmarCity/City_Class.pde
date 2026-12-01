@@ -19,8 +19,6 @@ class city{
   void drawCity (){
   fill(175);
   rectMode(CORNER);
-  rect(
-  
   
   }
   
