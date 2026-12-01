@@ -24,7 +24,18 @@ public void DemoButtonClicked(GButton source, GEvent event) { //_CODE_:DemoButto
 
 public void StartButtonClicked(GButton source, GEvent event) { //_CODE_:StartButton:594281:
   println("StartButton - GButton >> GEvent." + event + " @ " + millis());
+  
+  StartWindow.setVisible(false);
+  MainProgram.setVisible(true);
 } //_CODE_:StartButton:594281:
+
+synchronized public void drawProgram(PApplet appc, GWinData data) { //_CODE_:MainProgram:966022:
+  appc.background(230);
+} //_CODE_:MainProgram:966022:
+
+public void TestButtonClicked(GButton source, GEvent event) { //_CODE_:testButton:319942:
+  println("button1 - GButton >> GEvent." + event + " @ " + millis());
+} //_CODE_:testButton:319942:
 
 
 
@@ -49,7 +60,15 @@ public void createGUI(){
   StartButton = new GButton(StartWindow, 470, 589, 345, 70);
   StartButton.setText("Start");
   StartButton.addEventHandler(this, "StartButtonClicked");
+  MainProgram = GWindow.getWindow(this, "MainProgram", 0, 0, 1280, 720, JAVA2D);
+  MainProgram.noLoop();
+  MainProgram.setActionOnClose(G4P.KEEP_OPEN);
+  MainProgram.addDrawHandler(this, "drawProgram");
+  testButton = new GButton(MainProgram, 477, 242, 203, 117);
+  testButton.setText("TEST");
+  testButton.addEventHandler(this, "TestButtonClicked");
   StartWindow.loop();
+  MainProgram.loop();
 }
 
 // Variable declarations 
@@ -58,3 +77,5 @@ GWindow StartWindow;
 GLabel MainTitle; 
 GButton DemoButton; 
 GButton StartButton; 
+GWindow MainProgram;
+GButton testButton; 
