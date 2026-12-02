@@ -19,9 +19,8 @@ synchronized public void drawStart(PApplet appc, GWinData data) { //_CODE_:Start
 } 
 
 public void DemoButtonClicked(GButton source, GEvent event) { //_CODE_:DemoButton:754127:
-  println("demoButton - GButton >> GEvent." + event + " @ " + millis());
-} 
-
+  println("DemoButton - GButton >> GEvent." + event + " @ " + millis());
+} //_CODE_:DemoButton:754127:
 
 public void StartButtonClicked(GButton source, GEvent event) { //_CODE_:StartButton:594281:
   StartWindow.setVisible(false);
@@ -29,9 +28,14 @@ public void StartButtonClicked(GButton source, GEvent event) { //_CODE_:StartBut
 
 } 
 
-synchronized public void drawProgram(PApplet appc, GWinData data) { //_CODE_:MainProgram:966022:
+synchronized public void drawProgram(PApplet appc, GWinData data) {
+ appc.background(230);
+
+} //_CODE_:StartButton:594281:
+
+synchronized public void drawMainProgram(PApplet appc, GWinData data) { //_CODE_:MainProgram:790111:
   appc.background(230);
-} 
+} //_CODE_:MainProgram:790111:
 
 
 
@@ -56,14 +60,10 @@ public void createGUI(){
   StartButton = new GButton(StartWindow, 470, 589, 345, 70);
   StartButton.setText("Start");
   StartButton.addEventHandler(this, "StartButtonClicked");
-  MainProgram = GWindow.getWindow(this, "MainProgram", 0, 0, 1280, 720, JAVA2D);
+  MainProgram = GWindow.getWindow(this, "MainProgram ", 0, 0, 1280, 720, JAVA2D);
   MainProgram.noLoop();
   MainProgram.setActionOnClose(G4P.KEEP_OPEN);
-  MainProgram.addDrawHandler(this, "drawProgram");
-  SelectedItemLabel = new GLabel(MainProgram, -1, 118, 105, 20);
-  SelectedItemLabel.setTextAlign(GAlign.CENTER, GAlign.MIDDLE);
-  SelectedItemLabel.setText("Selected Item:");
-  SelectedItemLabel.setOpaque(false);
+  MainProgram.addDrawHandler(this, "drawMainProgram");
   StartWindow.loop();
   MainProgram.loop();
 }
@@ -75,4 +75,3 @@ GLabel MainTitle;
 GButton DemoButton; 
 GButton StartButton; 
 GWindow MainProgram;
-GLabel SelectedItemLabel; 
