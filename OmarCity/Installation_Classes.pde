@@ -56,8 +56,41 @@ class installations{
         }
 
     }
-   popMatrix();
-      
-   
+   popMatrix();  
   }
+    boolean isClicked(float mousex, float mousey) { // check if mouse is over a furniture when clicked
+    return (mousex > x && mousex < x + instWidth && mousey > y && mousey < y + instHeight); // true if mouse is within furniture's bounds
+  }
+  
+  void keepInWalls(city cityWalls) { // keeps furniture in room
+    // left and top edge of room
+    float cityX = (width - cityWalls.cityWidth) / 2;
+    float cityY = (height - cityWalls.cityHeight) / 2;
+
+    // constrain left and top edges 
+    if (x < cityX){
+      x = cityX;
+    }
+    if (y < cityY){
+      y = cityY;
+    }
+
+    // constrain right and bottom edges
+    if (x + instWidth > cityX + cityWalls.cityWidth){
+      x = cityX + cityWalls.cityWidth - instWidth;
+    }
+    if (y + instHeight > cityY + cityWalls.cityHeight){
+     y  = cityY + cityWalls.cityHeight - instHeight;
+  }
+  
+  }
+  
+  void relocate(float nX, float nY) {
+    this.x = nX;
+    this.y = nY;
+    keepInCity(city);
+  }
+  
+  
+  
 }

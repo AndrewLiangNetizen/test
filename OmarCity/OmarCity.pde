@@ -1,7 +1,6 @@
 import g4p_controls.*;
 import java.awt.Font; // had to import built in java library since G4P has no built in title/label edits.
 
-
 void setup(){
   surface.setVisible(false); //removes that annoying tiny window processing makes
   size(1280,720);

@@ -23,18 +23,17 @@ public void DemoButtonClicked(GButton source, GEvent event) { //_CODE_:DemoButto
 } 
 
 public void StartButtonClicked(GButton source, GEvent event) { //_CODE_:StartButton:594281:
-
-  StartWindow.setVisible(false);
-  MainProgram.setVisible(true);
-} 
+  println("StartButton - GButton >> GEvent." + event + " @ " + millis());
+} //_CODE_:StartButton:594281:
 
 synchronized public void drawProgram(PApplet appc, GWinData data) { //_CODE_:MainProgram:966022:
   appc.background(230);
 } 
 
+
 public void TestButtonClicked(GButton source, GEvent event) { //_CODE_:testButton:319942:
-  println("button1 - GButton >> GEvent." + event + " @ " + millis());
-}
+  println("testButton - GButton >> GEvent." + event + " @ " + millis());
+} //_CODE_:testButton:319942:
 
 
 
