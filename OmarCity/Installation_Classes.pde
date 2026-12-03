@@ -88,9 +88,6 @@ class installations{
   void relocate(float nX, float nY) {
     this.x = nX;
     this.y = nY;
-    keepInCity(city);
+    keepInWalls(cityWalls);
   }
-  
-  
-  
 }
